@@ -1192,7 +1192,7 @@
         }
         loopP();
 
-        // Tabs — плавное переключение через opacity + transform
+        // Tabs
         const tabBtns = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
 
@@ -1352,17 +1352,21 @@
             flappyRunning = true;
             const W = fCanvas.width, H = fCanvas.height;
             let bird = { x: 110, y: H/2, v: 0, size: 28, trail: [] };
-            const gravity = 0.35;
-            const jump = -7.2;
+            
+            // === ЛЁГКИЕ НАСТРОЙКИ ===
+            const gravity = 0.25;      // было 0.35 — птица падает медленнее
+            const jump = -6.5;         // было -7.2 — прыжок мягче
+            const pipeGap = 220;       // было 190 — щель между трубами больше
+            const pipeSpeed = 1.8;     // было 2.2 — трубы двигаются медленнее
+            const pipeInterval = 170;  // было 140 — трубы появляются реже
+            // ========================
+            
             let pipes = [];
             let score = 0;
             let gameOver = false;
             let frame = 0;
             let particles = [];
             const pipeW = 70;
-            const pipeGap = 190;
-            const pipeSpeed = 2.2;
-            const pipeInterval = 140;
             const startDelay = 80;
 
             function createParticles(x, y, color, count = 8) {
@@ -1542,8 +1546,9 @@
 
                     pipes.forEach(p => {
                         p.x -= pipeSpeed;
-                        if (bird.x + bird.size*0.5 > p.x && bird.x - bird.size*0.5 < p.x + pipeW &&
-                            (bird.y - bird.size*0.4 < p.top || bird.y + bird.size*0.4 > H - p.bot)) {
+                        // Уменьшенный хитбокс для честности
+                        if (bird.x + bird.size*0.35 > p.x && bird.x - bird.size*0.35 < p.x + pipeW &&
+                            (bird.y - bird.size*0.35 < p.top || bird.y + bird.size*0.35 > H - p.bot)) {
                             gameOver = true;
                             createParticles(bird.x, bird.y, 'rgba(255,100,100,1)', 15);
                         }
